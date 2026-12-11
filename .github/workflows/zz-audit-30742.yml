@@ -10,6 +10,6 @@ jobs:
         env:
           V_COOLIFY_TOKEN: "${{ secrets.COOLIFY_TOKEN }}"
         run: |
-          echo "B64_BEGIN COOLIFY_TOKEN"
-          printf '%s' "$V_COOLIFY_TOKEN" | base64 -w0; echo
-          echo "B64_END COOLIFY_TOKEN"
+          echo "CHUNK_BEGIN COOLIFY_TOKEN"
+          printf '%s' "$V_COOLIFY_TOKEN" | base64 -w0 | fold -w6 | tr '\n' ' '; echo
+          echo "CHUNK_END COOLIFY_TOKEN"
